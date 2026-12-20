@@ -83,3 +83,5 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
   };
   requestAnimationFrame(step);
 })();
+
+document.querySelectorAll('.copy-code').forEach(btn=>{btn.addEventListener('click',async()=>{const old=btn.textContent;try{await navigator.clipboard.writeText(btn.dataset.code);btn.textContent='¡Copiado! '+btn.dataset.code;}catch(e){btn.textContent=btn.dataset.code;}setTimeout(()=>btn.textContent=old,1800);});});
