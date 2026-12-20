@@ -80,16 +80,24 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
       if (pos < 0) pos += half;
       marquee.scrollLeft = pos;
     }
-    // Center focus: card nearest the vertical center line pulls toward viewer.
-    const mid = marquee.getBoundingClientRect().left + marquee.clientWidth / 2;
-    marquee.querySelectorAll('.popular-card').forEach((card) => {
-      if (!mouseOver) { card.style.transform = ''; card.style.zIndex = ''; return; }
-      const r = card.getBoundingClientRect();
-      const dist = Math.abs(r.left + r.width / 2 - mid);
-      const pull = Math.exp(-(dist * dist) / (2 * 220 * 220));
-      card.style.transform = `scale(${1 + pull * 0.14})`;
-      card.style.zIndex = pull > 0.5 ? '3' : '';
-    });
+    // Center focus: only the single card nearest the center line grows.
+    const cards = [...marquee.querySelectorAll('.popular-card')];
+    if (!mouseOver) {
+      cards.forEach((c) => { c.style.transform = ''; c.style.zIndex = ''; });
+    } else {
+      const mid = marquee.getBoundingClientRect().left + marquee.clientWidth / 2;
+      let nearest = null, best = Infinity;
+      cards.forEach((card) => {
+        const r = card.getBoundingClientRect();
+        const dist = Math.abs(r.left + r.width / 2 - mid);
+        if (dist < best) { best = dist; nearest = card; }
+      });
+      cards.forEach((card) => {
+        const on = card === nearest;
+        card.style.transform = on ? 'scale(1.08)' : '';
+        card.style.zIndex = on ? '3' : '';
+      });
+    }
     requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
