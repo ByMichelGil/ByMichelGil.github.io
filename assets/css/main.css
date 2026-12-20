@@ -212,3 +212,6 @@ footer{padding:36px 0 40px;background:#fff;border-top:1px solid var(--line)}
 .code-row img{width:72px;height:54px;object-fit:cover;border-radius:10px}
 .code-row strong{display:block}.code-row small{display:block;color:var(--muted)}
 .code-row em{font-style:normal;color:var(--gold);font-weight:600}
+
+.copy-code{background:none;border:0;color:inherit;font:inherit;font-weight:700;cursor:pointer;padding:4px 10px;border-radius:999px;transition:background .25s ease}
+.copy-code:hover{background:#f3ead2}
