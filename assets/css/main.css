@@ -153,3 +153,17 @@ footer{padding:36px 0 40px;background:#fff;border-top:1px solid var(--line)}
 
 .beehiiv-embed{min-height:64px}
 .beehiiv-embed iframe{max-width:100%}
+
+/* Latest + popular videos */
+.video-thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);display:block}
+.popular-band{padding:72px 0;background:var(--band);overflow:hidden}
+.popular-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.popular-track{display:flex;gap:24px;width:max-content;animation:popular-scroll 55s linear infinite;padding:4px 0}
+.popular-marquee:hover .popular-track{animation-play-state:paused}
+.popular-card{width:320px;flex:0 0 320px;text-decoration:none;color:var(--ink)}
+.popular-card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);display:block}
+.popular-card span{display:block;margin-top:12px;font-weight:620;line-height:1.35}
+.popular-card small{display:block;margin-top:6px;color:var(--muted)}
+@keyframes popular-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:768px){.popular-card{width:260px;flex-basis:260px}}
+@media(prefers-reduced-motion:reduce){.popular-track{animation:none;overflow-x:auto}}

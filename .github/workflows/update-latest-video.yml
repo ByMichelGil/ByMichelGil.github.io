@@ -1,0 +1,30 @@
+name: Update latest and popular videos
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch latest long-form video
+        run: python3 scripts/update_latest_video.py
+      - name: Rank popular videos by views
+        run: python3 scripts/update_popular_videos.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- assets/data/; then
+            echo "Video data unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/
+          git commit -m "chore: update video data"
+          git push
