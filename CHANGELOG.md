@@ -1,0 +1,15 @@
+# Changelog
+
+## v0.0000001 — Homepage skeleton
+
+- Replaced the old 2022 page structure with a clean professional base.
+- Added `index.html` homepage skeleton with no real external links.
+- Added `assets/css/main.css` and `assets/js/main.js`.
+- Added `assets/images/.gitkeep` for future reviewed images.
+- Added `README.md`, `docs/architecture.md`, `.editorconfig` and `.gitignore`.
+- Header layout: social icons left, ByMichelGil center, block links right.
+- Codes block separated into ESR and Otras marcas.
+- Newsletter form present but disabled until Beehiiv embed is connected.
+- About and Connect marked as future subpages for v0.1.
+
+Not public-ready. Public target remains v0.1.
