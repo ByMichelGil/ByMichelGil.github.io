@@ -194,3 +194,5 @@ footer{padding:36px 0 40px;background:#fff;border-top:1px solid var(--line)}
 .service-row:hover{background:#fbfaf7;padding-left:12px}
 .service-logo img{width:34px;height:34px;object-fit:contain}
 .prime-logo{font-size:15px;font-weight:700;color:#00a8e1;background:#e8f6fc}
+
+.gear-img img{width:100%;height:100%;object-fit:cover;display:block}
