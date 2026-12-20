@@ -44,4 +44,12 @@ data = {
 }
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+candidates_path = OUT.parent / "popular-candidates.json"
+try:
+    candidates = json.loads(candidates_path.read_text())
+except Exception:
+    candidates = []
+if video_id not in candidates:
+    candidates.append(video_id)
+    candidates_path.write_text(json.dumps(candidates, indent=2) + "\n")
 print(json.dumps(data, ensure_ascii=False))

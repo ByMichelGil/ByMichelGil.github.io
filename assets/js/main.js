@@ -34,3 +34,25 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
     // Static fallback in HTML stays visible.
   }
 })();
+
+// Popular carousel: re-renders from JSON ranked daily by view count.
+(async () => {
+  const track = document.querySelector('.popular-track');
+  if (!track) return;
+  try {
+    const response = await fetch('assets/data/popular-videos.json', { cache: 'no-cache' });
+    if (!response.ok) return;
+    const videos = await response.json();
+    if (!Array.isArray(videos) || !videos.length) return;
+    const card = (v) => {
+      const a = document.createElement('a');
+      a.className = 'popular-card'; a.href = v.url; a.target = '_blank'; a.rel = 'noopener';
+      const img = document.createElement('img'); img.src = v.thumbnail; img.alt = ''; img.loading = 'lazy';
+      const span = document.createElement('span'); span.textContent = v.title;
+      const small = document.createElement('small');
+      small.textContent = v.viewCount.toLocaleString('es') + ' vistas';
+      a.append(img, span, small); return a;
+    };
+    track.replaceChildren(...videos.map(card), ...videos.map(card));
+  } catch (_) { /* Static fallback cards stay. */ }
+})();
