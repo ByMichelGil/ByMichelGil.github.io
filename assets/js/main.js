@@ -57,25 +57,29 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
   } catch (_) { /* Static fallback cards stay. */ }
 })();
 
-// Popular carousel: gentle auto-scroll, arrows, finger/wheel scroll.
+// Popular carousel: loop auto-scroll; mouse position steers direction/speed.
 (() => {
   const marquee = document.querySelector('.popular-marquee');
   if (!marquee) return;
-  let paused = false, resumeTimer;
-  const pause = (ms) => { paused = true; clearTimeout(resumeTimer); resumeTimer = setTimeout(() => paused = false, ms); };
-  marquee.addEventListener('pointerenter', () => paused = true);
-  marquee.addEventListener('pointerleave', () => paused = false);
-  marquee.addEventListener('touchstart', () => pause(4000), { passive: true });
-  marquee.addEventListener('wheel', () => pause(3000), { passive: true });
+  let pos = 0, speed = 0.74, touching = false, resumeTimer;
+  marquee.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const r = marquee.getBoundingClientRect();
+    const rel = (e.clientX - r.left) / r.width - 0.5; // -0.5 left, +0.5 right
+    speed = Math.abs(rel) < 0.08 ? 0 : rel * 6; // center pauses, edges faster
+  });
+  marquee.addEventListener('pointerleave', () => speed = 0.74);
+  marquee.addEventListener('touchstart', () => { touching = true; clearTimeout(resumeTimer); }, { passive: true });
+  marquee.addEventListener('touchend', () => { resumeTimer = setTimeout(() => { touching = false; pos = marquee.scrollLeft; }, 2500); }, { passive: true });
   const step = () => {
-    if (!paused && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      marquee.scrollLeft += 0.6;
-      if (marquee.scrollLeft >= marquee.scrollWidth / 2) marquee.scrollLeft -= marquee.scrollWidth / 2;
+    if (!touching && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      pos += speed;
+      const half = marquee.scrollWidth / 2;
+      if (pos >= half) pos -= half;
+      if (pos < 0) pos += half;
+      marquee.scrollLeft = pos;
     }
     requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
-  const jump = (dir) => { pause(4000); marquee.scrollBy({ left: dir * 320, behavior: 'smooth' }); };
-  document.querySelector('[data-popular-prev]')?.addEventListener('click', () => jump(-1));
-  document.querySelector('[data-popular-next]')?.addEventListener('click', () => jump(1));
 })();
