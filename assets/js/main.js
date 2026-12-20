@@ -85,3 +85,5 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
 })();
 
 document.querySelectorAll('.copy-code').forEach(btn=>{btn.addEventListener('click',async()=>{const old=btn.textContent;try{await navigator.clipboard.writeText(btn.dataset.code);btn.textContent='¡Copiado! '+btn.dataset.code;}catch(e){btn.textContent=btn.dataset.code;}setTimeout(()=>btn.textContent=old,1800);});});
+
+(function(){var b=document.querySelector('.burger'),d=document.querySelector('.drawer'),bd=document.querySelector('.drawer-backdrop');if(!b||!d)return;var nav=document.querySelector('.main-nav'),soc=document.querySelector('.site-header .social-icons');if(nav)d.innerHTML=nav.innerHTML;if(soc){var s=soc.cloneNode(true);d.appendChild(s);}function close(){document.body.classList.remove('menu-open');b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(){var o=document.body.classList.toggle('menu-open');b.setAttribute('aria-expanded',o);});if(bd)bd.addEventListener('click',close);d.addEventListener('click',function(e){if(e.target.closest('a'))close();});})();
