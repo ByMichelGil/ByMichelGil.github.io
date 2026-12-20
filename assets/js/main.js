@@ -1,3 +1,4 @@
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 /*
   ByMichelGil website — v0.0000001
   Minimal JavaScript only. No framework, no build step.
