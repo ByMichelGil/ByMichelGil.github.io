@@ -56,3 +56,26 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
     track.replaceChildren(...videos.map(card), ...videos.map(card));
   } catch (_) { /* Static fallback cards stay. */ }
 })();
+
+// Popular carousel: gentle auto-scroll, arrows, finger/wheel scroll.
+(() => {
+  const marquee = document.querySelector('.popular-marquee');
+  if (!marquee) return;
+  let paused = false, resumeTimer;
+  const pause = (ms) => { paused = true; clearTimeout(resumeTimer); resumeTimer = setTimeout(() => paused = false, ms); };
+  marquee.addEventListener('pointerenter', () => paused = true);
+  marquee.addEventListener('pointerleave', () => paused = false);
+  marquee.addEventListener('touchstart', () => pause(4000), { passive: true });
+  marquee.addEventListener('wheel', () => pause(3000), { passive: true });
+  const step = () => {
+    if (!paused && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      marquee.scrollLeft += 0.6;
+      if (marquee.scrollLeft >= marquee.scrollWidth / 2) marquee.scrollLeft -= marquee.scrollWidth / 2;
+    }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+  const jump = (dir) => { pause(4000); marquee.scrollBy({ left: dir * 320, behavior: 'smooth' }); };
+  document.querySelector('[data-popular-prev]')?.addEventListener('click', () => jump(-1));
+  document.querySelector('[data-popular-next]')?.addEventListener('click', () => jump(1));
+})();
