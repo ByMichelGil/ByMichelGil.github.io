@@ -21,6 +21,8 @@ No build step. No framework. No TypeScript and no Rust at this stage; see `docs/
 ├── index.html              # Homepage skeleton (v0.0000001)
 ├── about.html              # About subpage skeleton
 ├── connect.html            # Connect subpage skeleton
+├── privacy.html            # Privacy subpage (living document)
+├── terms.html              # Terms subpage (living document)
 ├── assets/
 │   ├── css/
 │   │   └── main.css        # Global styles and design tokens
@@ -35,7 +37,7 @@ No build step. No framework. No TypeScript and no Rust at this stage; see `docs/
 └── .gitignore
 ```
 
-About and Connect are separate subpages (`about.html`, `connect.html`), never homepage scroll sections.
+About, Connect, Privacy and Terms are separate subpages, never homepage scroll sections. Privacy and Terms are living documents updated as the project grows.
 
 ## Run locally
 
