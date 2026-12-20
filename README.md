@@ -19,6 +19,8 @@ No build step. No framework. No TypeScript and no Rust at this stage; see `docs/
 ```text
 .
 ├── index.html              # Homepage skeleton (v0.0000001)
+├── about.html              # About subpage skeleton
+├── connect.html            # Connect subpage skeleton
 ├── assets/
 │   ├── css/
 │   │   └── main.css        # Global styles and design tokens
@@ -33,7 +35,7 @@ No build step. No framework. No TypeScript and no Rust at this stage; see `docs/
 └── .gitignore
 ```
 
-Future subpages: `about.html` and `connect.html`. They are not homepage scroll sections.
+About and Connect are separate subpages (`about.html`, `connect.html`), never homepage scroll sections.
 
 ## Run locally
 
@@ -61,7 +63,7 @@ This protects the live site from accidental changes.
 ## Versioning
 
 - `v0.0000001`: first professional skeleton. Structure only, no real external links.
-- `v0.1`: first public-ready version. Real links, real images, About/Connect subpages, Beehiiv form connected, latest video connected, privacy/terms reviewed.
+- `v0.1`: first public-ready version. Real links, real images, Beehiiv form connected, latest video connected, privacy/terms reviewed.
 
 ## Design and content rules
 
