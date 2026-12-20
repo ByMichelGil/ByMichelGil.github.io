@@ -61,14 +61,15 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
 (() => {
   const marquee = document.querySelector('.popular-marquee');
   if (!marquee) return;
-  let pos = 0, speed = 0.74, touching = false, resumeTimer;
+  let pos = 0, speed = 0.74, touching = false, resumeTimer, mouseOver = false;
   marquee.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
     const r = marquee.getBoundingClientRect();
     const rel = (e.clientX - r.left) / r.width - 0.5; // -0.5 left, +0.5 right
     speed = Math.abs(rel) < 0.08 ? 0 : rel * 6; // center pauses, edges faster
   });
-  marquee.addEventListener('pointerleave', () => speed = 0.74);
+  marquee.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') mouseOver = true; });
+  marquee.addEventListener('pointerleave', () => { speed = 0.74; mouseOver = false; });
   marquee.addEventListener('touchstart', () => { touching = true; clearTimeout(resumeTimer); }, { passive: true });
   marquee.addEventListener('touchend', () => { resumeTimer = setTimeout(() => { touching = false; pos = marquee.scrollLeft; }, 2500); }, { passive: true });
   const step = () => {
@@ -79,6 +80,16 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
       if (pos < 0) pos += half;
       marquee.scrollLeft = pos;
     }
+    // Center focus: card nearest the vertical center line pulls toward viewer.
+    const mid = marquee.getBoundingClientRect().left + marquee.clientWidth / 2;
+    marquee.querySelectorAll('.popular-card').forEach((card) => {
+      if (!mouseOver) { card.style.transform = ''; card.style.zIndex = ''; return; }
+      const r = card.getBoundingClientRect();
+      const dist = Math.abs(r.left + r.width / 2 - mid);
+      const pull = Math.exp(-(dist * dist) / (2 * 220 * 220));
+      card.style.transform = `scale(${1 + pull * 0.14})`;
+      card.style.zIndex = pull > 0.5 ? '3' : '';
+    });
     requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
