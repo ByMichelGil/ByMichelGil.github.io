@@ -1,6 +1,7 @@
 {
   "name": "bymichelgil-github-io",
   "compatibility_date": "2026-12-21",
+  "preview_urls": true,
   "assets": { "directory": "." },
-  "previews": { "assets": { "directory": "." } }
+  "previews": {}
 }
