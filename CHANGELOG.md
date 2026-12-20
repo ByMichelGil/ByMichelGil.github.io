@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Added `about.html` and `connect.html` as separate subpages.
+- Removed About and Connect placeholder sections from the homepage.
+- Header and footer now link to the subpages.
+
 ## v0.0000001 — Homepage skeleton
 
 - Replaced the old 2022 page structure with a clean professional base.
