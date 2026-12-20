@@ -196,3 +196,10 @@ footer{padding:36px 0 40px;background:#fff;border-top:1px solid var(--line)}
 .prime-logo{font-size:15px;font-weight:700;color:#00a8e1;background:#e8f6fc}
 
 .gear-img img{width:100%;height:100%;object-fit:cover;display:block}
+
+.connect-rows{max-width:720px}
+.connect-row{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:background .25s ease,padding-left .25s ease;border-radius:10px}
+.connect-row:hover{background:#fbfaf7;padding-left:12px}
+.connect-ic{width:56px;height:56px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:#fbfaf7}
+.connect-row strong{display:block;font-size:18px}.connect-row small{display:block;color:var(--muted)}
+.connect-row em{font-style:normal;color:var(--gold);font-weight:600}
