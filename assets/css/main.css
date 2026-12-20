@@ -260,3 +260,5 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45de
  .wordmark{justify-self:center;text-align:center}
  .drawer .social-icons{display:flex}
 }
+
+.drawer .social-icons a{border-bottom:0;padding:0;font-size:inherit}
