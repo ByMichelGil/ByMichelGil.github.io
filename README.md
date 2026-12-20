@@ -77,3 +77,7 @@ This protects the live site from accidental changes.
 - Newsletter block title is `Newsletter`, not `Vida en orden`.
 - Plain factual copy. No AI filler phrases such as “sin ruido”, “sin vueltas”, “sin spam” or “en un solo lugar”.
 - No gradients, glassmorphism, heavy shadows, chips/badges or generic AI landing-page patterns.
+
+## Latest video automation
+
+`scripts/update_latest_video.py` reads the channel long-form RSS feed and updates `assets/data/latest-video.json`. GitHub Actions runs it daily and commits only that JSON file when the latest video changes. Popular videos carousel is curated from channel view counts and updated manually in `index.html`.

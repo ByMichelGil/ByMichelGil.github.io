@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Latest video now loads from `assets/data/latest-video.json`, updated daily by GitHub Actions from YouTube RSS.
+- Added auto-scrolling popular videos carousel below latest video.
+
 - Connected Newsletter section to Beehiiv with the official embedded subscribe form.
 
 - Fixed footer social icon sizing with explicit SVG dimensions and CSS cache-busting.
