@@ -155,20 +155,6 @@
   </div>
 </footer>
 
-<script>
-document.querySelectorAll('[data-copy]').forEach(function(button){
-  button.addEventListener('click', function(){
-    var done = function(){
-      var original = button.innerHTML;
-      button.textContent = 'Copiado';
-      setTimeout(function(){ button.innerHTML = original; }, 1600);
-    };
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(button.dataset.copy).then(done).catch(done);
-    } else { done(); }
-  });
-});
-</script>
 <script src="assets/js/main.js" defer></script>
 </body>
 </html>
