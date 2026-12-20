@@ -203,3 +203,12 @@ footer{padding:36px 0 40px;background:#fff;border-top:1px solid var(--line)}
 .connect-ic{width:56px;height:56px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:#fbfaf7}
 .connect-row strong{display:block;font-size:18px}.connect-row small{display:block;color:var(--muted)}
 .connect-row em{font-style:normal;color:var(--gold);font-weight:600}
+
+#codigos .section-intro,#codigos .brand-head,#codigos .brand-code{text-align:center}
+.brand-head{margin:40px 0 2px;font-size:20px}.brand-code{color:var(--gold);font-weight:700;margin:0 0 10px}
+.code-rows{max-width:760px;margin:auto}
+.code-row{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:background .25s ease,padding-left .25s ease;border-radius:10px}
+.code-row:hover{background:#fbfaf7;padding-left:12px}
+.code-row img{width:72px;height:54px;object-fit:cover;border-radius:10px}
+.code-row strong{display:block}.code-row small{display:block;color:var(--muted)}
+.code-row em{font-style:normal;color:var(--gold);font-weight:600}
