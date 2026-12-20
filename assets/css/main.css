@@ -168,4 +168,4 @@ footer{padding:36px 0 40px;background:#fff;border-top:1px solid var(--line)}
 @media(max-width:768px){.popular-band{padding:48px 0}.popular-track{gap:16px;animation-duration:42s}.popular-card{width:200px;flex-basis:200px}.popular-track{padding:4px 20px}.popular-card span{font-size:14px;margin-top:10px}.popular-card small{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.popular-track{animation:none;overflow-x:auto}}
 
-.popular-card img{transition:transform .25s ease}.popular-card:hover img{transform:scale(1.03)}
+.popular-card{transition:transform .18s ease-out;transform-origin:center center;position:relative}
