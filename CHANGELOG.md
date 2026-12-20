@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Centered footer with brand, social icons, legal links and copyright.
+- Added `privacy.html` and `terms.html` as separate living subpages; removed legal section from homepage.
+- Removed TikTok icon; social icons now link to YouTube, Instagram, Discord and email.
+
 - Added `about.html` and `connect.html` as separate subpages.
 - Removed About and Connect placeholder sections from the homepage.
 - Header and footer now link to the subpages.
