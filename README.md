@@ -81,3 +81,5 @@ This protects the live site from accidental changes.
 ## Latest video automation
 
 `scripts/update_latest_video.py` reads the channel long-form RSS feed and updates `assets/data/latest-video.json`. GitHub Actions runs it daily and commits only that JSON file when the latest video changes. Popular videos carousel ranks candidate long-form videos by current public view count daily (`scripts/update_popular_videos.py`), top 8, rendered from `assets/data/popular-videos.json`. New long-form uploads are appended to the candidate pool automatically.
+
+<!-- Cloudflare preview test -->
