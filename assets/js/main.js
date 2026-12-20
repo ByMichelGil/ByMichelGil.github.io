@@ -61,15 +61,14 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
 (() => {
   const marquee = document.querySelector('.popular-marquee');
   if (!marquee) return;
-  let pos = 0, speed = 0.74, touching = false, resumeTimer, mouseOver = false;
+  let pos = 0, speed = 0.74, touching = false, resumeTimer;
   marquee.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
     const r = marquee.getBoundingClientRect();
     const rel = (e.clientX - r.left) / r.width - 0.5; // -0.5 left, +0.5 right
     speed = Math.abs(rel) < 0.08 ? 0 : rel * 6; // center pauses, edges faster
   });
-  marquee.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') mouseOver = true; });
-  marquee.addEventListener('pointerleave', () => { speed = 0.74; mouseOver = false; });
+  marquee.addEventListener('pointerleave', () => speed = 0.74);
   marquee.addEventListener('touchstart', () => { touching = true; clearTimeout(resumeTimer); }, { passive: true });
   marquee.addEventListener('touchend', () => { resumeTimer = setTimeout(() => { touching = false; pos = marquee.scrollLeft; }, 2500); }, { passive: true });
   const step = () => {
@@ -79,24 +78,6 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
       if (pos >= half) pos -= half;
       if (pos < 0) pos += half;
       marquee.scrollLeft = pos;
-    }
-    // Center focus: only the single card nearest the center line grows.
-    const cards = [...marquee.querySelectorAll('.popular-card')];
-    if (!mouseOver) {
-      cards.forEach((c) => { c.style.transform = ''; c.style.zIndex = ''; });
-    } else {
-      const mid = marquee.getBoundingClientRect().left + marquee.clientWidth / 2;
-      let nearest = null, best = Infinity;
-      cards.forEach((card) => {
-        const r = card.getBoundingClientRect();
-        const dist = Math.abs(r.left + r.width / 2 - mid);
-        if (dist < best) { best = dist; nearest = card; }
-      });
-      cards.forEach((card) => {
-        const on = card === nearest;
-        card.style.transform = on ? 'scale(1.08)' : '';
-        card.style.zIndex = on ? '3' : '';
-      });
     }
     requestAnimationFrame(step);
   };
