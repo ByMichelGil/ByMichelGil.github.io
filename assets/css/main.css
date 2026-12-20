@@ -150,3 +150,6 @@ footer{padding:36px 0 40px;background:#fff;border-top:1px solid var(--line)}
 .footer-centered .footer-links{justify-content:center;gap:26px}
 .legal-page{max-width:760px}
 .legal-page h2{margin-top:38px}
+
+.beehiiv-embed{min-height:64px}
+.beehiiv-embed iframe{max-width:100%}

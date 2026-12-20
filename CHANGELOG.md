@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Connected Newsletter section to Beehiiv with the official embedded subscribe form.
+
 - Fixed footer social icon sizing with explicit SVG dimensions and CSS cache-busting.
 
 - Centered footer with brand, social icons, legal links and copyright.
