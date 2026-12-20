@@ -32,7 +32,7 @@ section{padding:92px 0}
 .social-icons{justify-self:start;display:flex;align-items:center;gap:11px}
 .social-icons a{display:grid;place-items:center;width:24px;height:24px;color:var(--ink);transition:color .16s ease,opacity .16s ease}
 .social-icons a:hover{color:var(--gold)}
-.social-icons svg{width:18px;height:18px;fill:currentColor}
+.social-icons svg{width:18px;height:18px;max-width:18px;max-height:18px;flex:0 0 18px;fill:currentColor}
 .wordmark{justify-self:center;font-size:21px;font-weight:720;letter-spacing:.01em;text-decoration:none;white-space:nowrap}
 .wordmark span{color:var(--gold)}
 .main-nav{justify-self:end;display:flex;align-items:center;gap:20px}
@@ -145,8 +145,8 @@ footer{padding:36px 0 40px;background:#fff;border-top:1px solid var(--line)}
 .footer-centered .footer-brand{font-size:28px}
 .footer-social{display:flex;align-items:center;justify-content:center;gap:18px}
 .footer-social a{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;color:var(--ink)}
-.footer-social svg{width:19px;height:19px;fill:currentColor}
-.footer-social a:hover{color:var(--accent)}
+.footer-social svg{width:19px;height:19px;max-width:19px;max-height:19px;flex:0 0 19px;fill:currentColor}
+.footer-social a:hover{color:var(--gold)}
 .footer-centered .footer-links{justify-content:center;gap:26px}
 .legal-page{max-width:760px}
 .legal-page h2{margin-top:38px}
