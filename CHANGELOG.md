@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed footer social icon sizing with explicit SVG dimensions and CSS cache-busting.
+
 - Centered footer with brand, social icons, legal links and copyright.
 - Added `privacy.html` and `terms.html` as separate living subpages; removed legal section from homepage.
 - Removed TikTok icon; social icons now link to YouTube, Instagram, Discord and email.
