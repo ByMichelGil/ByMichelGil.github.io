@@ -2,7 +2,7 @@
 
 Official website for Michel Gil / @ByMichelGil.
 
-Current version: **v0.0000001** — homepage skeleton, not public-ready.
+Current version: **v0.0.2** — homepage skeleton, not public-ready.
 Target public version: **v0.1** — first version considered ready for people to enter.
 
 ## Stack
