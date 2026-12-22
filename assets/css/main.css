@@ -301,7 +301,7 @@ footer{padding:0}
 
 
 /* Newsletter y footer mas compactos, texto centrado */
-.newsletter .wrap{max-width:900px;margin:0 auto}
-.newsletter{padding:48px 0}
-footer{padding:28px 0 20px}
-footer p{margin:4px 0;line-height:1.4}
+.newsletter-grid{max-width:1000px;margin:0 auto}
+#newsletter{padding:48px 0}
+.footer-centered{gap:14px;padding:32px 0 24px}
+.footer-centered p{margin:2px 0;line-height:1.35}
