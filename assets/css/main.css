@@ -295,7 +295,7 @@ footer{padding:0}
 
 
 /* Marcas de un producto seguidas de lado en pantalla grande */
-@media(min-width:821px){
-  #codigos .code-rows.single{display:inline-flex;vertical-align:top;width:calc(33.333% - 14px);margin-right:18px}
-  #codigos .code-rows.single:last-of-type{margin-right:0}
+.brand-row{display:flex;gap:18px;justify-content:flex-start;flex-wrap:wrap}
+.brand-col{flex:1 1 320px;max-width:560px}
+@media(max-width:820px){.brand-col{flex-basis:100%;max-width:none}}
 }
