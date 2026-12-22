@@ -61,6 +61,7 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
 // Popular carousel: loop auto-scroll; mouse position steers direction/speed.
 (() => {
   const marquee = document.querySelector('.popular-marquee');
+  const track = document.querySelector('.popular-track');
   if (!marquee) return;
   let pos = 0, speed = 0.74, touching = false, resumeTimer;
   marquee.addEventListener('pointermove', (e) => {
@@ -78,7 +79,7 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
       const half = marquee.scrollWidth / 2;
       if (pos >= half) pos -= half;
       if (pos < 0) pos += half;
-      marquee.scrollLeft = pos;
+      track.style.transform = `translate3d(${-pos}px,0,0)`;
     }
     requestAnimationFrame(step);
   };
