@@ -273,3 +273,14 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45de
 .wordmark:hover,.footer-brand:hover{letter-spacing:.06em;transform:translateY(-1px)}
 .wordmark:hover::after,.footer-brand:hover::after{transform:scaleX(1)}
 .wordmark:active,.footer-brand:active{transform:scale(.96)}
+
+/* Mejoras UX */
+.code-search{max-width:640px;margin:0 auto 30px}
+.code-search input{width:100%;padding:15px 24px;border:1px solid var(--line,#E4E4E0);border-radius:999px;font-size:16px;outline:none;background:#fff;color:inherit}
+.code-search input:focus{border-color:var(--gold,#9A742F)}
+.video-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;color:#D8C9A3;text-shadow:0 2px 20px rgba(0,0,0,.6);pointer-events:none}
+.video-embed{aspect-ratio:16/9;border-radius:20px;overflow:hidden}
+.video-embed iframe{width:100%;height:100%;border:0}
+.kit-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:6px 0 26px}
+.kit-btn{border:1px solid #141414;background:#fff;color:#141414;border-radius:999px;padding:11px 24px;font-size:15px;cursor:pointer}
+.kit-btn.active{background:#141414;color:#fff}
