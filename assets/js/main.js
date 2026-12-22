@@ -137,3 +137,47 @@ document.querySelectorAll('.copy-code').forEach(btn=>{btn.addEventListener('clic
   });
   showKit('escritorio');
 })();
+
+/* Productos Amazon solo para el buscador: invisibles hasta buscar */
+(function(){
+  var items=[
+    ['UGREEN Nexode 100W (Amazon)','Cargador GaN 4 puertos','https://amzn.to/3X9XQ42'],
+    ['Cable USB-C UGREEN 100W','Pack de 2 cables','https://amzn.to/4re4VOK'],
+    ['JBL Flip 6','Parlante Bluetooth portátil','https://amzn.to/3JQu41c'],
+    ['DJI Osmo Mobile 6','Gimbal para celular','https://amzn.to/47UjJuk'],
+    ['DJI Osmo Mobile 7P','Gimbal para iPhone','https://amzn.to/3JMvWYP'],
+    ['Anker MagGo Power Bank','Batería magnética 10.000 mAh','https://amzn.to/4o2pRVX'],
+    ['Logitech Pebble i345','Mouse Bluetooth','https://amzn.to/487XP5r'],
+    ['Logitech Pebble Keys 2 K380s','Teclado Bluetooth','https://amzn.to/3KfQMji'],
+    ['UGREEN Revodok Pro Hub','Hub USB-C 6 en 1, 4K','https://amzn.to/4icPwtG'],
+    ['Lisen Soporte iPad','Soporte ajustable para tablet','https://amzn.to/49B5drN'],
+    ['Anker Prime Charger 100W','Cargador GaN 3 puertos','https://amzn.to/4uKUVhf'],
+    ['Sony ZV-E10','Mi cámara principal','https://amzn.to/3LJrrPc'],
+    ['Sigma 18-50mm f/2.8','Mi lente para la Sony','https://amzn.to/3LH18t3'],
+    ['DJI Osmo Pocket 3','Cámara de bolsillo con gimbal','https://amzn.to/4oNF3HT'],
+    ['Dummy Battery ZV-E10','Batería falsa para grabar sin parar','https://amzn.to/4o7MYyx'],
+    ['SanDisk Extreme 2TB','Disco SSD portátil','https://amzn.to/43K5qpE'],
+    ['Ulanzi MT-44','Trípode extensible para celular','https://amzn.to/4pnUqXk'],
+    ['Ulanzi ST-06S','Soporte de celular para trípode','https://amzn.to/488xaFT'],
+    ['SmallRig Magic Arm','Brazo mágico con abrazadera','https://amzn.to/4a3MGFo']
+  ];
+  var container=document.querySelector('#codigos .code-rows');
+  var input=document.getElementById('buscador-codigos');
+  if(!container||!input)return;
+  var wrap=document.createElement('div');wrap.className='code-rows';wrap.id='amazon-search-only';wrap.style.display='none';
+  items.forEach(function(it){
+    var a=document.createElement('a');a.className='code-row amazon-only';a.href=it[2];a.target='_blank';a.rel='noopener sponsored';
+    a.innerHTML='<span><strong>'+it[0]+'</strong><small>'+it[1]+' · Amazon</small></span><em>Ver →</em>';
+    wrap.appendChild(a);
+  });
+  container.parentNode.insertBefore(wrap,container.nextSibling);
+  input.addEventListener('input',function(){
+    var q=input.value.toLowerCase().trim();
+    var any=false;
+    wrap.querySelectorAll('.amazon-only').forEach(function(el){
+      var show=q.length>1&&el.textContent.toLowerCase().includes(q);
+      el.style.display=show?'':'none';if(show)any=true;
+    });
+    wrap.style.display=any?'':'none';
+  });
+})();
