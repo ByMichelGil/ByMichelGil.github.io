@@ -292,3 +292,10 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45de
 .footer-centered{gap:14px;padding:30px 0 22px}
 .coffee-wrap{padding:0 0 6px}
 footer{padding:0}
+
+
+/* Marcas de un producto seguidas de lado en pantalla grande */
+@media(min-width:821px){
+  #codigos .code-rows.single{display:inline-flex;vertical-align:top;width:calc(33.333% - 14px);margin-right:18px}
+  #codigos .code-rows.single:last-of-type{margin-right:0}
+}
