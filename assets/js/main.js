@@ -181,3 +181,29 @@ document.querySelectorAll('.copy-code').forEach(btn=>{btn.addEventListener('clic
     wrap.style.display=any?'':'none';
   });
 })();
+
+/* Sugeridor del buscador: sugiere mientras escribes */
+(function(){
+  var input=document.getElementById('buscador-codigos');
+  if(!input)return;
+  var box=document.createElement('div');box.className='search-suggest';box.style.display='none';
+  input.parentNode.style.position='relative';
+  input.parentNode.appendChild(box);
+  function allItems(){
+    var out=[];
+    document.querySelectorAll('#codigos .code-row').forEach(function(el){
+      var t=el.querySelector('strong');
+      if(t)out.push({name:t.textContent,href:el.href});
+    });
+    return out;
+  }
+  input.addEventListener('input',function(){
+    var q=input.value.toLowerCase().trim();
+    if(q.length<2){box.style.display='none';return;}
+    var hits=allItems().filter(function(i){return i.name.toLowerCase().includes(q);}).slice(0,6);
+    if(!hits.length){box.style.display='none';return;}
+    box.innerHTML=hits.map(function(i){return '<a href="'+i.href+'" target="_blank" rel="noopener">'+i.name+'</a>';}).join('');
+    box.style.display='';
+  });
+  document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==input)box.style.display='none';});
+})();
