@@ -137,3 +137,102 @@ document.querySelectorAll('.copy-code').forEach(btn=>{btn.addEventListener('clic
   });
   showKit('escritorio');
 })();
+
+/* Productos Amazon solo para el buscador: invisibles hasta buscar */
+(function(){
+  var items=[
+    ['UGREEN Nexode 100W (Amazon)','Cargador GaN 4 puertos','https://amzn.to/3X9XQ42'],
+    ['Cable USB-C UGREEN 100W','Pack de 2 cables','https://amzn.to/4re4VOK'],
+    ['JBL Flip 6','Parlante Bluetooth portátil','https://amzn.to/3JQu41c'],
+    ['DJI Osmo Mobile 6','Gimbal para celular','https://amzn.to/47UjJuk'],
+    ['DJI Osmo Mobile 7P','Gimbal para iPhone','https://amzn.to/3JMvWYP'],
+    ['Anker MagGo Power Bank','Batería magnética 10.000 mAh','https://amzn.to/4o2pRVX'],
+    ['Logitech Pebble i345','Mouse Bluetooth','https://amzn.to/487XP5r'],
+    ['Logitech Pebble Keys 2 K380s','Teclado Bluetooth','https://amzn.to/3KfQMji'],
+    ['UGREEN Revodok Pro Hub','Hub USB-C 6 en 1, 4K','https://amzn.to/4icPwtG'],
+    ['Lisen Soporte iPad','Soporte ajustable para tablet','https://amzn.to/49B5drN'],
+    ['Anker Prime Charger 100W','Cargador GaN 3 puertos','https://amzn.to/4uKUVhf'],
+    ['Sony ZV-E10','Mi cámara principal','https://amzn.to/3LJrrPc'],
+    ['Sigma 18-50mm f/2.8','Mi lente para la Sony','https://amzn.to/3LH18t3'],
+    ['DJI Osmo Pocket 3','Cámara de bolsillo con gimbal','https://amzn.to/4oNF3HT'],
+    ['Dummy Battery ZV-E10','Batería falsa para grabar sin parar','https://amzn.to/4o7MYyx'],
+    ['SanDisk Extreme 2TB','Disco SSD portátil','https://amzn.to/43K5qpE'],
+    ['Ulanzi MT-44','Trípode extensible para celular','https://amzn.to/4pnUqXk'],
+    ['Ulanzi ST-06S','Soporte de celular para trípode','https://amzn.to/488xaFT'],
+    ['SmallRig Magic Arm','Brazo mágico con abrazadera','https://amzn.to/4a3MGFo']
+  ];
+  var container=document.querySelector('#codigos .code-rows');
+  var input=document.getElementById('buscador-codigos');
+  if(!container||!input)return;
+  var wrap=document.createElement('div');wrap.className='code-rows';wrap.id='amazon-search-only';wrap.style.display='none';
+  items.forEach(function(it){
+    var a=document.createElement('a');a.className='code-row amazon-only';a.href=it[2];a.target='_blank';a.rel='noopener sponsored';
+    var fb={};var asin={"3X9XQ42": "B091Z6JNX4", "4re4VOK": "B08D6NCQ1Z", "3JQu41c": "B09GJVTRNZ", "47UjJuk": "B0B7XD7R43", "3JMvWYP": "B07FTG84SW", "4o2pRVX": "B0D7DKJ75M", "487XP5r": "B08LMXGVG7", "3KfQMji": "B0BT4DP7SC", "4icPwtG": "B0D1XLNWP2", "49B5drN": "B0CST4CYVH", "4uKUVhf": "B0CZ6LXL8R", "3LJrrPc": "B0FLSPG85G", "3LH18t3": "B09JVBB36L", "4oNF3HT": "B0CG19QXWD", "4o7MYyx": "B08BCRSV4H", "43K5qpE": "B08HN37XC1", "4pnUqXk": "B09T92NK4J", "488xaFT": "B0B1TRF224", "4a3MGFo": "B087T4T8D5"}[it[2].split('/').pop()];a.innerHTML='<img src="'+(fb[asin]||('https://images-na.ssl-images-amazon.com/images/P/'+asin+'.01._SCLZZZZZZZ_.jpg'))+'" alt="'+it[0]+'" loading="lazy"><span><strong>'+it[0]+'</strong><small>'+it[1]+' · Amazon</small></span><em>Ver →</em>';
+    wrap.appendChild(a);
+  });
+  container.parentNode.insertBefore(wrap,container.nextSibling);
+  input.addEventListener('input',function(){
+    var q=input.value.toLowerCase().trim();
+    var any=false;
+    wrap.querySelectorAll('.amazon-only').forEach(function(el){
+      var show=q.length>1&&el.textContent.toLowerCase().includes(q);
+      el.style.display=show?'':'none';if(show)any=true;
+    });
+    wrap.style.display=any?'':'none';
+  });
+})();
+
+/* Sugeridor del buscador: sugiere mientras escribes */
+(function(){
+  var input=document.getElementById('buscador-codigos');
+  if(!input)return;
+  var box=document.createElement('div');box.className='search-suggest';box.style.display='none';
+  input.parentNode.style.position='relative';
+  input.parentNode.appendChild(box);
+  function allItems(){
+    var out=[];
+    document.querySelectorAll('#codigos .code-row').forEach(function(el){
+      var t=el.querySelector('strong');
+      if(t)out.push({name:t.textContent,href:el.href});
+    });
+    return out;
+  }
+  input.addEventListener('input',function(){
+    var q=input.value.toLowerCase().trim();
+    if(q.length<2){box.style.display='none';return;}
+    var hits=allItems().filter(function(i){return i.name.toLowerCase().includes(q);}).slice(0,6);
+    if(!hits.length){box.style.display='none';return;}
+    box.innerHTML=hits.map(function(i){return '<a href="'+i.href+'" target="_blank" rel="noopener">'+i.name+'</a>';}).join('');
+    box.style.display='';
+  });
+  document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==input)box.style.display='none';});
+})();
+
+/* Sugeridor inteligente: sinónimos, sin tildes, siempre sugiere algo */
+(function(){
+  var input=document.getElementById('buscador-codigos');
+  if(!input)return;
+  var synonyms={amazon:'amazon',tienda:'amazon',comprar:'amazon esr ugreen',camara:'sony dji pocket lente',foto:'sony lente',video:'sony dji gimbal microfono',grabar:'sony dji gimbal',cargar:'cargador xtend cryoboost cyclone nexode anker',bateria:'power bank anker xtend',energia:'cargador power',musica:'jbl parlante',sonido:'jbl',teclado:'logitech pebble rebound',mouse:'logitech pebble',raton:'logitech pebble',ipad:'pencil teclado funda soporte lisen',lapiz:'pencil geo',pantalla:'uperfect monitor gr16hq',monitor:'uperfect',viaje:'xtend wallet power',cartera:'wallet geo',billetera:'wallet',funda:'pitaka shift case',estuche:'pitaka',disco:'sandisk ssd',almacenamiento:'sandisk',tripode:'ulanzi',soporte:'ulanzi lisen smallrig',hub:'revodok ugreen',cable:'usb ugreen xtend',watch:'cryoboost apple watch',reloj:'cryoboost',airpods:'cryoboost',iphone:'cyclone pitaka wallet xtend',macbook:'uperfect nexode hub',escritorio:'cryoboost uperfect nexode'};
+  function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  function expand(q){var out=q;Object.keys(synonyms).forEach(function(k){if(q.includes(k))out+=' '+synonyms[k];});return out;}
+  var box=document.querySelector('.search-suggest');
+  if(!box)return;
+  input.addEventListener('input',function(){
+    var q=norm(input.value.trim());
+    if(q.length<2){box.style.display='none';return;}
+    var terms=expand(q).split(/\s+/);
+    var scored=[];
+    document.querySelectorAll('#codigos .code-row').forEach(function(el){
+      var name=el.querySelector('strong');if(!name)return;
+      var text=norm(el.textContent),score=0;
+      terms.forEach(function(t){if(t.length>2&&text.includes(t))score+=2;});
+      if(norm(name.textContent).includes(q))score+=5;
+      scored.push({name:name.textContent,href:el.href,score:score});
+    });
+    scored.sort(function(a,b){return b.score-a.score;});
+    var hits=scored.filter(function(i){return i.score>0;}).slice(0,6);
+    if(!hits.length)hits=scored.slice(0,4);
+    box.innerHTML=hits.map(function(i){return '<a href="'+i.href+'" target="_blank" rel="noopener">'+i.name+'</a>';}).join('');
+    box.style.display='';
+  });
+})();
