@@ -88,3 +88,52 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
 document.querySelectorAll('.copy-code').forEach(btn=>{btn.addEventListener('click',async()=>{const old=btn.textContent;try{await navigator.clipboard.writeText(btn.dataset.code);btn.textContent='¡Copiado! '+btn.dataset.code;}catch(e){btn.textContent=btn.dataset.code;}setTimeout(()=>btn.textContent=old,1800);});});
 
 (function(){var b=document.querySelector('.burger'),d=document.querySelector('.drawer'),bd=document.querySelector('.drawer-backdrop');if(!b||!d)return;var nav=document.querySelector('.main-nav'),soc=document.querySelector('.site-header .social-icons');if(nav)d.innerHTML=nav.innerHTML;if(soc){var s=soc.cloneNode(true);d.appendChild(s);}function close(){document.body.classList.remove('menu-open');b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(){var o=document.body.classList.toggle('menu-open');b.setAttribute('aria-expanded',o);});if(bd)bd.addEventListener('click',close);d.addEventListener('click',function(e){if(e.target.closest('a'))close();});})();
+
+/* Mejoras UX: buscador, video dentro de la página, kit por uso */
+(function(){
+  var input=document.getElementById('buscador-codigos');
+  if(input){input.addEventListener('input',function(){
+    var q=input.value.toLowerCase();
+    document.querySelectorAll('#codigos .code-row').forEach(function(el){
+      el.style.display=el.textContent.toLowerCase().includes(q)?'':'none';
+    });
+    document.querySelectorAll('#codigos .brand-head, #codigos .brand-code').forEach(function(el){
+      el.style.display=q?'none':'';
+    });
+  });}
+  var link=document.getElementById('latest-video-link');
+  if(link){
+    link.style.position='relative';
+    var play=document.createElement('span');play.className='video-play';play.textContent='▶';
+    link.appendChild(play);
+    link.addEventListener('click',function(ev){
+      ev.preventDefault();
+      var id=(link.href.match(/v=([\w-]+)/)||[])[1];
+      if(!id)return;
+      link.outerHTML='<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="Último video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+    });
+  }
+  var kits={
+    escritorio:['ESR CryoBoost 3 en 1','UPERFECT GR16HQ','UGREEN Nexode 100W'],
+    viajar:['ESR Xtend 45W','ESR Geo Wallet','Pitaka'],
+    crear:['UPERFECT GR16HQ','ESR Geo Digital Pencil','ESR CryoBoost 3 en 1'],
+    iphone:['ESR Cyclone 25W','Pitaka','ESR Geo Wallet']
+  };
+  var result=document.getElementById('kit-result');
+  function showKit(k){
+    if(!result)return;
+    var rows=[].slice.call(document.querySelectorAll('#codigos .code-row'));
+    result.innerHTML='';
+    kits[k].forEach(function(name){
+      var found=rows.find(function(r){return r.textContent.includes(name);});
+      if(found)result.appendChild(found.cloneNode(true));
+    });
+  }
+  document.querySelectorAll('.kit-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.kit-btn').forEach(function(x){x.classList.remove('active');});
+      b.classList.add('active');showKit(b.dataset.kit);
+    });
+  });
+  showKit('escritorio');
+})();
