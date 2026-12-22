@@ -207,3 +207,32 @@ document.querySelectorAll('.copy-code').forEach(btn=>{btn.addEventListener('clic
   });
   document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==input)box.style.display='none';});
 })();
+
+/* Sugeridor inteligente: sinónimos, sin tildes, siempre sugiere algo */
+(function(){
+  var input=document.getElementById('buscador-codigos');
+  if(!input)return;
+  var synonyms={camara:'sony dji pocket lente',foto:'sony lente',video:'sony dji gimbal microfono',grabar:'sony dji gimbal',cargar:'cargador xtend cryoboost cyclone nexode anker',bateria:'power bank anker xtend',energia:'cargador power',musica:'jbl parlante',sonido:'jbl',teclado:'logitech pebble rebound',mouse:'logitech pebble',raton:'logitech pebble',ipad:'pencil teclado funda soporte lisen',lapiz:'pencil geo',pantalla:'uperfect monitor gr16hq',monitor:'uperfect',viaje:'xtend wallet power',cartera:'wallet geo',billetera:'wallet',funda:'pitaka shift case',estuche:'pitaka',disco:'sandisk ssd',almacenamiento:'sandisk',tripode:'ulanzi',soporte:'ulanzi lisen smallrig',hub:'revodok ugreen',cable:'usb ugreen xtend',watch:'cryoboost apple watch',reloj:'cryoboost',airpods:'cryoboost',iphone:'cyclone pitaka wallet xtend',macbook:'uperfect nexode hub',escritorio:'cryoboost uperfect nexode'};
+  function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  function expand(q){var out=q;Object.keys(synonyms).forEach(function(k){if(q.includes(k))out+=' '+synonyms[k];});return out;}
+  var box=document.querySelector('.search-suggest');
+  if(!box)return;
+  input.addEventListener('input',function(){
+    var q=norm(input.value.trim());
+    if(q.length<2){box.style.display='none';return;}
+    var terms=expand(q).split(/\s+/);
+    var scored=[];
+    document.querySelectorAll('#codigos .code-row').forEach(function(el){
+      var name=el.querySelector('strong');if(!name)return;
+      var text=norm(el.textContent),score=0;
+      terms.forEach(function(t){if(t.length>2&&text.includes(t))score+=2;});
+      if(norm(name.textContent).includes(q))score+=5;
+      scored.push({name:name.textContent,href:el.href,score:score});
+    });
+    scored.sort(function(a,b){return b.score-a.score;});
+    var hits=scored.filter(function(i){return i.score>0;}).slice(0,6);
+    if(!hits.length)hits=scored.slice(0,4);
+    box.innerHTML=hits.map(function(i){return '<a href="'+i.href+'" target="_blank" rel="noopener">'+i.name+'</a>';}).join('');
+    box.style.display='';
+  });
+})();
